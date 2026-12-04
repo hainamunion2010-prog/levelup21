@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEVEL UP 21 - Cẩm Nang Thực Hành</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .task-cb:checked + span { text-decoration: line-through; color: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 pb-28">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-4 shadow-md sticky top-0 z-30">
+    <div class="max-w-2xl mx-auto flex justify-between items-center">
+      <div>
+        <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Dự án Khoa học Hành vi – THPT Thanh Bình 2</p>
+        <h1 class="text-2xl font-extrabold">LEVEL UP 21 🚀</h1>
+        <p class="text-xs text-blue-100">Cẩm nang thực hành: Không cấm đoán, chỉ dịch chuyển</p>
+      </div>
+      <button onclick="toggleSOS()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-xl text-xs shadow-lg animate-pulse">
+        🛑 SOS 3 PHÚT
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto p-4 space-y-5">
+
+    <!-- THÔNG TIN & CAM KẾT -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+      <h2 class="font-bold text-base text-slate-800 mb-3">👤 Thông tin người tham gia & Bản cam kết</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Mã số nghiên cứu (ID) *</label>
+          <input id="userId" type="text" placeholder="VD: TN-01" oninput="saveData()" class="w-full mt-1 p-2 border border-slate-300 rounded-lg text-sm font-bold text-blue-700 outline-none focus:border-blue-500">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Họ và tên *</label>
+          <input id="userName" type="text" placeholder="Nhập họ và tên..." oninput="saveData()" class="w-full mt-1 p-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Lớp *</label>
+          <input id="userClass" type="text" placeholder="VD: 11A1" oninput="saveData()" class="w-full mt-1 p-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500">
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600">Lý do lớn nhất khiến tôi muốn giảm lướt mạng xã hội là:</label>
+        <input id="userReason" type="text" placeholder="Ghi lời cam kết với chính mình..." oninput="saveData()" class="w-full mt-1 p-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500">
+      </div>
+    </section>
+
+    <!-- TIẾN ĐỘ & HUY HIỆU -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+      <div class="flex justify-between items-end mb-2">
+        <div>
+          <span class="text-xs font-semibold uppercase text-slate-400">Tiến độ hoàn thành</span>
+          <div class="text-2xl font-extrabold text-blue-700" id="progressText">0% (0/46 nhiệm vụ)</div>
+        </div>
+        <div class="text-right">
+          <span class="text-xs text-slate-500">Số ngày hoàn tất:</span>
+          <span class="text-lg font-extrabold text-emerald-600" id="daysDoneText">0/21</span>
+        </div>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-3 mb-4 overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center pt-2 border-t border-slate-100">
+        <div id="badge1" class="p-2 rounded-xl bg-slate-50 opacity-40">
+          <div class="text-2xl">🌰</div>
+          <div class="text-xs font-bold mt-1">Tuần 1: Gieo hạt</div>
+        </div>
+        <div id="badge2" class="p-2 rounded-xl bg-slate-50 opacity-40">
+          <div class="text-2xl">🌱</div>
+          <div class="text-xs font-bold mt-1">Tuần 2: Chuyển hóa</div>
+        </div>
+        <div id="badge3" class="p-2 rounded-xl bg-slate-50 opacity-40">
+          <div class="text-2xl">🌳</div>
+          <div class="text-xs font-bold mt-1">Tuần 3: Bền vững</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHỌN TUẦN -->
+    <div class="flex space-x-2 bg-slate-200 p-1 rounded-xl">
+      <button onclick="setWeek(1)" id="tab1" class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg bg-white text-blue-700 shadow-sm">🌰 Tuần 1 (1-7)</button>
+      <button onclick="setWeek(2)" id="tab2" class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600">🌱 Tuần 2 (8-14)</button>
+      <button onclick="setWeek(3)" id="tab3" class="flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600">🌳 Tuần 3 (15-21)</button>
+    </div>
+
+    <div id="weekGoal" class="bg-blue-50 border-l-4 border-blue-600 p-3 rounded-r-xl text-xs sm:text-sm text-blue-900 font-medium"></div>
+
+    <!-- DANH SÁCH NGÀY -->
+    <div id="daysList" class="space-y-4"></div>
+
+  </main>
+
+  <!-- FORM ẨN ĐỂ ĐẨY DỮ LIỆU TRỰC TIẾP LÊN GOOGLE SHEET (KHÔNG BAO GIỜ BỊ CHẶN CORS) -->
+  <form id="sheetForm" method="POST" target="_blank" class="hidden">
+    <input type="hidden" name="payload" id="payloadInput">
+  </form>
+
+  <!-- THANH GỬI DỮ LIỆU CỐ ĐỊNH Ở ĐÁY -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3 shadow-lg z-20">
+    <div class="max-w-2xl mx-auto flex gap-3">
+      <button onclick="submitToSheet()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition-all">
+        ☁️ GỬI DỮ LIỆU LÊN GOOGLE SHEET NGAY
+      </button>
+    </div>
+  </div>
+
+  <!-- HỘP CẤP CỨU SOS 3 PHÚT -->
+  <div id="sosModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-8 border-red-500">
+      <h3 class="text-lg font-extrabold text-red-600 mb-2">🛑 CHIẾN THUẬT "CẤP CỨU 3 PHÚT" (SOS)</h3>
+      <p class="text-xs text-slate-600 mb-4">Khi bạn lên cơn "ngứa tay" muốn mở TikTok/Reels vô định, hãy:</p>
+      <ol class="space-y-2.5 text-sm font-medium text-slate-800 mb-5">
+        <li class="p-3 bg-red-50 rounded-xl">💧 1. Uống ngay 1 cốc nước đầy và hít thở sâu 5 nhịp.</li>
+        <li class="p-3 bg-amber-50 rounded-xl">🙆 2. Đứng dậy vươn vai, rời khỏi vị trí đang ngồi.</li>
+        <li class="p-3 bg-emerald-50 rounded-xl">📱 3. Mở ngay 1 app học tập và làm đúng 1 bài 3 phút.</li>
+      </ol>
+      <button onclick="toggleSOS()" class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">Đã rõ, quay lại hành trình!</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DÁN ĐƯỜNG LINK WEB APP (/exec) MỚI CỦA BẠN VÀO DÒNG DƯỚI ĐÂY:
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw03CB1_gxI0yIbfo3m6SORxC4aCMNFNV9Dub_Ucbprmj3lNnTLzO8jiTyNmns4KLO-/exec";
+    // =========================================================================
+
+    const goals = {
+      1: "Mục tiêu Tuần 1: Đưa các 'Cú hích' vào cuộc sống một cách nhẹ nhàng, không cấm đoán điện thoại để tránh sự chống đối.",
+      2: "Mục tiêu Tuần 2: Rút ngắn thời gian lướt web vô định và lấp đầy bằng các tương tác xã hội thực tế.",
+      3: "Mục tiêu Tuần 3: Biến việc từ chối 'Dopamine ngắn hạn' thành thói quen, không còn cảm giác gượng ép."
+    };
+
+    const schedule = [
+      { day: 1, week: 1, tasks: ["Tải ứng dụng (Quizlet, eJOY, hoặc Duolingo) và tạo tài khoản cá nhân.", "Áp dụng quy tắc 'Bàn ăn không màn hình'. Dành 15 phút trò chuyện trực tiếp với gia đình."] },
+      { day: 2, week: 1, tasks: ["Hoàn thành 1 bài học chủ động 5 phút trên app (VD: 1 set từ vựng tiếng Anh).", "Trò chuyện gia đình 20 phút. Giảm 10 phút lướt video ngắn."] },
+      { day: 3, week: 1, tasks: ["Học chủ động 5 phút.", "Bật 1 bài nhạc không lời hoặc podcast giáo dục (học thụ động) khi đang nghỉ ngơi.", "Trò chuyện gia đình 30 phút."] },
+      { day: 4, week: 1, tasks: ["Tăng thời lượng học chủ động lên 10 phút, tận dụng điểm thưởng để duy trì chuỗi ngày học.", "Nhắn tin rủ nhóm bạn lên lịch hẹn cuối tuần."] },
+      { day: 5, week: 1, tasks: ["Học chủ động 10 phút.", "Xem 1 video kiến thức/giáo dục thay vì lướt bảng tin.", "Trò chuyện gia đình 30 phút."] },
+      { day: 6, week: 1, tasks: ["Học chủ động 10 phút.", "Kích hoạt Lớp Bạn bè: Gặp gỡ nhóm bạn ngoại tuyến, cùng chơi board game hoặc thảo luận dự án. Tuyệt đối tắt 4G/Wifi khi đi chơi."] },
+      { day: 7, week: 1, tasks: ["Dành 10 phút ôn tập lại kiến thức 6 ngày trước (Phương pháp học tập ngắt quãng).", "Chụp ảnh Screen Time (Thời gian sử dụng màn hình) Tuần 1 để báo cáo."] },
+      { day: 8, week: 2, tasks: ["Học chủ động 15 phút.", "Tắt toàn bộ thông báo (Push Notifications) của mạng xã hội để không bị 'mồi nhử' làm phiền."] },
+      { day: 9, week: 2, tasks: ["Học chủ động 15 phút.", "Bật podcast nghe thụ động khi đang làm việc nhà (rửa bát, dọn phòng)."] },
+      { day: 10, week: 2, tasks: ["Học chủ động 15 phút.", "Trò chuyện gia đình 30 phút.", "Không dùng điện thoại 45 phút trước khi đi ngủ."] },
+      { day: 11, week: 2, tasks: ["Học chủ động 15 phút.", "Kích hoạt Lớp Cộng đồng: Tham gia sinh hoạt CLB hoặc tập luyện thể thao (2-3 tiếng) để rèn luyện thể chất và nới rộng quan hệ."] },
+      { day: 12, week: 2, tasks: ["Học chủ động 15 phút. Bắt đầu đưa các môn học trên trường vào hệ thống học vi mô.", "Trò chuyện gia đình 30 phút."] },
+      { day: 13, week: 2, tasks: ["Xem một bộ phim tài liệu/khoa học để học thụ động.", "Tụ họp Lớp bạn bè lần 2 (không sử dụng điện thoại khi đang ngồi cùng nhau)."] },
+      { day: 14, week: 2, tasks: ["Học chủ động 20 phút (thăng cấp độ khó).", "Chụp ảnh Screen Time Tuần 2 để tự so sánh sự tiến bộ với tuần đầu."] },
+      { day: 15, week: 3, tasks: ["Học chủ động 20 phút.", "Trò chuyện gia đình 30 phút. Tập phản xạ: Khi rảnh, mở app học tập trước thay vì mở mạng xã hội."] },
+      { day: 16, week: 3, tasks: ["Học chủ động 20 phút.", "Tiếp tục sinh hoạt câu lạc bộ/hoạt động thể thao buổi thứ 2 trong tuần."] },
+      { day: 17, week: 3, tasks: ["Học chủ động 20 phút.", "Nghe 1 podcast dài 30 phút.", "Trò chuyện gia đình 30 phút."] },
+      { day: 18, week: 3, tasks: ["Học chủ động 20 phút.", "Quyết đoán xóa bớt các ứng dụng giải trí không còn thực sự cần thiết trên thiết bị."] },
+      { day: 19, week: 3, tasks: ["Học chủ động 25 phút.", "Tụ họp Lớp bạn bè lần 3 để cùng chia sẻ những thay đổi tích cực sau gần 3 tuần."] },
+      { day: 20, week: 3, tasks: ["Ôn tập lại toàn bộ kiến thức vi mô đã học trong suốt 3 tuần qua.", "Trò chuyện gia đình 30 phút. Chuẩn bị tinh thần thoải mái."] },
+      { day: 21, week: 3, tasks: ["Hoàn thành Bài kiểm tra năng lực (Post-test) để đánh giá khả năng tập trung.", "Điền form Khảo sát Thang đo Hạnh phúc (OHQ) đầu ra.", "Chụp ảnh Screen Time Tuần 3 nộp cho ban quản lý dự án."] }
+    ];
+
+    let activeWeek = 1;
+    let store = JSON.parse(localStorage.getItem("levelup21_v2")) || {
+      id: "", name: "", className: "", reason: "", checks: {}, notes: {}
+    };
+
+    function initApp() {
+      document.getElementById("userId").value = store.id || "";
+      document.getElementById("userName").value = store.name || "";
+      document.getElementById("userClass").value = store.className || "";
+      document.getElementById("userReason").value = store.reason || "";
+      setWeek(1);
+      refreshStats();
+    }
+
+    function saveData() {
+      store.id = document.getElementById("userId").value.trim();
+      store.name = document.getElementById("userName").value.trim();
+      store.className = document.getElementById("userClass").value.trim();
+      store.reason = document.getElementById("userReason").value.trim();
+      localStorage.setItem("levelup21_v2", JSON.stringify(store));
+      refreshStats();
+    }
+
+    function checkTask(day, idx) {
+      const k = `d${day}_${idx}`;
+      store.checks[k] = !store.checks[k];
+      saveData();
+      renderCards();
+    }
+
+    function updateNote(day, val) {
+      store.notes[`d${day}`] = val;
+      saveData();
+    }
+
+    function isDayDone(dObj) {
+      return dObj.tasks.every((_, i) => store.checks[`d${dObj.day}_${i}`]);
+    }
+
+    function setWeek(w) {
+      activeWeek = w;
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`tab${i}`).className = (i === w)
+          ? "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg bg-white text-blue-700 shadow-sm"
+          : "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600";
+      });
+      document.getElementById("weekGoal").innerText = goals[w];
+      renderCards();
+    }
+
+    function renderCards() {
+      const box = document.getElementById("daysList");
+      box.innerHTML = "";
+      schedule.filter(d => d.week === activeWeek).forEach(d => {
+        const done = isDayDone(d);
+        const noteText = store.notes[`d${d.day}`] || "";
+        const tasksHTML = d.tasks.map((t, i) => {
+          const isChecked = store.checks[`d${d.day}_${i}`] ? "checked" : "";
+          return `
+            <label class="flex items-start gap-3 py-1.5 cursor-pointer">
+              <input type="checkbox" ${isChecked} onchange="checkTask(${d.day}, ${i})" class="task-cb mt-1 w-4 h-4 text-blue-600 rounded">
+              <span class="text-sm text-slate-700">${t}</span>
+            </label>
+          `;
+        }).join("");
+
+        const div = document.createElement("div");
+        div.className = `bg-white rounded-2xl p-4 shadow-sm border ${done ? "border-emerald-400 bg-emerald-50/20" : "border-slate-200"}`;
+        div.innerHTML = `
+          <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-100">
+            <span class="font-extrabold text-base text-slate-800">Ngày ${d.day}</span>
+            ${done ? '<span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full">✓ Hoàn thành</span>' : '<span class="text-xs text-slate-400">Chưa xong</span>'}
+          </div>
+          <div class="space-y-1 mb-3">${tasksHTML}</div>
+          <div class="pt-2 border-t border-dashed border-slate-200">
+            <label class="text-xs font-semibold text-slate-500 block mb-1">✏️ Điều đời thực khiến tôi vui hôm nay:</label>
+            <input type="text" value="${noteText.replace(/"/g, '&quot;')}" oninput="updateNote(${d.day}, this.value)" placeholder="Nhập cảm nhận ngắn của bạn..." class="w-full text-xs p-2 rounded-lg bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:border-blue-500">
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function refreshStats() {
+      let totalT = 0, doneT = 0, doneD = 0;
+      let wDone = { 1: true, 2: true, 3: true };
+
+      schedule.forEach(d => {
+        if (isDayDone(d)) doneD++;
+        else wDone[d.week] = false;
+
+        d.tasks.forEach((_, i) => {
+          totalT++;
+          if (store.checks[`d${d.day}_${i}`]) doneT++;
+        });
+      });
+
+      const pct = Math.round((doneT / totalT) * 100);
+      document.getElementById("progressText").innerText = `${pct}% (${doneT}/${totalT} nhiệm vụ)`;
+      document.getElementById("daysDoneText").innerText = `${doneD}/21`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      [1, 2, 3].forEach(w => {
+        const b = document.getElementById(`badge${w}`);
+        b.className = wDone[w]
+          ? "p-2 rounded-xl bg-amber-50 border border-amber-300 shadow-sm"
+          : "p-2 rounded-xl bg-slate-50 opacity-40";
+      });
+    }
+
+    function toggleSOS() {
+      const m = document.getElementById("sosModal");
+      m.classList.toggle("hidden");
+      m.classList.toggle("flex");
+    }
+
+    function submitToSheet() {
+      saveData();
+      if (!store.id) {
+        alert("Bạn vui lòng nhập Mã số nghiên cứu (VD: TN-01) trước khi gửi nhé!");
+        document.getElementById("userId").focus();
+        return;
+      }
+
+      const dayStatus = {};
+      let completedDays = 0;
+      const notesArr = [];
+
+      schedule.forEach(d => {
+        const done = isDayDone(d);
+        if (done) completedDays++;
+        dayStatus[`day${d.day}`] = done ? 1 : 0;
+        if (store.notes[`d${d.day}`]) {
+          notesArr.push(`N${d.day}: ${store.notes[`d${d.day}`]}`);
+        }
+      });
+
+      const payload = {
+        timestamp: new Date().toLocaleString("vi-VN"),
+        id: store.id,
+        name: store.name,
+        className: store.className,
+        reason: store.reason,
+        completedDays: completedDays,
+        complianceRate: Math.round((completedDays / 21) * 100) + "%",
+        dayStatus: dayStatus,
+        notesSummary: notesArr.join(" | ")
+      };
+
+      const form = document.getElementById("sheetForm");
+      form.action = SCRIPT_URL;
+      document.getElementById("payloadInput").value = JSON.stringify(payload);
+      form.submit();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
